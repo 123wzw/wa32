@@ -1,0 +1,3 @@
+com\txcoordinator\coordinator\TransactionCoordinator.class
+com\txcoordinator\coordinator\TransactionRecoveryService$1.class
+com\txcoordinator\coordinator\TransactionRecoveryService.class

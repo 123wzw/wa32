@@ -1,0 +1,228 @@
+{
+  "groups": [
+    {
+      "name": "tx.coordinator",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties"
+    },
+    {
+      "name": "tx.coordinator.idempotent",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$IdempotentConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getIdempotent()"
+    },
+    {
+      "name": "tx.coordinator.recovery",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$RecoveryConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getRecovery()"
+    },
+    {
+      "name": "tx.coordinator.retry",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$RetryConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getRetry()"
+    },
+    {
+      "name": "tx.coordinator.saga",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$SagaConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getSaga()"
+    },
+    {
+      "name": "tx.coordinator.tcc",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$TccConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getTcc()"
+    },
+    {
+      "name": "tx.coordinator.thread-pool",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$ThreadPoolConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getThreadPool()"
+    },
+    {
+      "name": "tx.coordinator.timeout",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$TimeoutConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getTimeout()"
+    },
+    {
+      "name": "tx.coordinator.xa",
+      "type": "com.txcoordinator.common.config.TxCoordinatorProperties$XaConfig",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties",
+      "sourceMethod": "getXa()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "tx.coordinator.idempotent.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$IdempotentConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.idempotent.expire-hours",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$IdempotentConfig",
+      "defaultValue": 24
+    },
+    {
+      "name": "tx.coordinator.idempotent.header-key",
+      "type": "java.lang.String",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$IdempotentConfig",
+      "defaultValue": "X-Idempotent-Key"
+    },
+    {
+      "name": "tx.coordinator.recovery.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RecoveryConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.recovery.max-recovery-count",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RecoveryConfig",
+      "defaultValue": 10
+    },
+    {
+      "name": "tx.coordinator.recovery.recovery-interval-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RecoveryConfig",
+      "defaultValue": 60
+    },
+    {
+      "name": "tx.coordinator.recovery.startup-recovery",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RecoveryConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.retry.max-retry-count",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RetryConfig",
+      "defaultValue": 3
+    },
+    {
+      "name": "tx.coordinator.retry.max-retry-interval-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RetryConfig",
+      "defaultValue": 300
+    },
+    {
+      "name": "tx.coordinator.retry.retry-backoff-multiplier",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RetryConfig",
+      "defaultValue": 2
+    },
+    {
+      "name": "tx.coordinator.retry.retry-interval-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$RetryConfig",
+      "defaultValue": 5
+    },
+    {
+      "name": "tx.coordinator.saga.compensate-timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$SagaConfig",
+      "defaultValue": 60
+    },
+    {
+      "name": "tx.coordinator.saga.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$SagaConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.saga.forward-timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$SagaConfig",
+      "defaultValue": 60
+    },
+    {
+      "name": "tx.coordinator.tcc.cancel-timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$TccConfig",
+      "defaultValue": 30
+    },
+    {
+      "name": "tx.coordinator.tcc.confirm-timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$TccConfig",
+      "defaultValue": 30
+    },
+    {
+      "name": "tx.coordinator.tcc.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$TccConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.thread-pool.core-pool-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$ThreadPoolConfig",
+      "defaultValue": 10
+    },
+    {
+      "name": "tx.coordinator.thread-pool.keep-alive-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$ThreadPoolConfig",
+      "defaultValue": 60
+    },
+    {
+      "name": "tx.coordinator.thread-pool.max-pool-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$ThreadPoolConfig",
+      "defaultValue": 50
+    },
+    {
+      "name": "tx.coordinator.thread-pool.queue-capacity",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$ThreadPoolConfig",
+      "defaultValue": 1000
+    },
+    {
+      "name": "tx.coordinator.thread-pool.thread-name-prefix",
+      "type": "java.lang.String",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$ThreadPoolConfig",
+      "defaultValue": "tx-coordinator-"
+    },
+    {
+      "name": "tx.coordinator.timeout.auto-rollback",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$TimeoutConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.timeout.check-interval-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$TimeoutConfig",
+      "defaultValue": 10
+    },
+    {
+      "name": "tx.coordinator.timeout.default-timeout-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$TimeoutConfig",
+      "defaultValue": 60
+    },
+    {
+      "name": "tx.coordinator.xa.commit-timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$XaConfig",
+      "defaultValue": 30
+    },
+    {
+      "name": "tx.coordinator.xa.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$XaConfig",
+      "defaultValue": true
+    },
+    {
+      "name": "tx.coordinator.xa.prepare-timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "com.txcoordinator.common.config.TxCoordinatorProperties$XaConfig",
+      "defaultValue": 60
+    }
+  ],
+  "hints": []
+}

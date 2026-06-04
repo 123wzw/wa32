@@ -1,0 +1,9 @@
+com\txcoordinator\store\service\TransactionStoreService.class
+com\txcoordinator\store\entity\IdempotentRecord.class
+com\txcoordinator\store\mapper\RecoveryLogMapper.class
+com\txcoordinator\store\mapper\ParticipantLogMapper.class
+com\txcoordinator\store\mapper\TransactionLogMapper.class
+com\txcoordinator\store\entity\ParticipantLog.class
+com\txcoordinator\store\mapper\IdempotentRecordMapper.class
+com\txcoordinator\store\entity\TransactionLog.class
+com\txcoordinator\store\entity\RecoveryLog.class

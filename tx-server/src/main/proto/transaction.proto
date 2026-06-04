@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.txcoordinator.server.grpc";
+option java_outer_classname = "TransactionServiceProto";
+
+package transaction;
+
+service TransactionService {
+    rpc CreateTransaction(CreateTransactionRequest) returns (TransactionResponse) {}
+    rpc GetTransaction(GetTransactionRequest) returns (TransactionResponse) {}
+    rpc CommitTransaction(CommitTransactionRequest) returns (TransactionOperationResponse) {}
+    rpc RollbackTransaction(RollbackTransactionRequest) returns (TransactionOperationResponse) {}
+    rpc RegisterParticipant(RegisterParticipantRequest) returns (TransactionOperationResponse) {}
+}
+
+message ParticipantInfo {
+    string participant_id = 1;
+    string service_name = 2;
+    string try_url = 3;
+    string confirm_url = 4;
+    string cancel_url = 5;
+    string commit_url = 6;
+    string rollback_url = 7;
+    string compensate_url = 8;
+    string request_data = 9;
+    int32 order = 10;
+    int32 timeout = 11;
+}
+
+message CreateTransactionRequest {
+    string transaction_type = 1;
+    string business_id = 2;
+    string idempotent_key = 3;
+    int64 timeout = 4;
+    repeated ParticipantInfo participants = 5;
+}
+
+message GetTransactionRequest {
+    string tx_id = 1;
+}
+
+message CommitTransactionRequest {
+    string tx_id = 1;
+    string transaction_type = 2;
+}
+
+message RollbackTransactionRequest {
+    string tx_id = 1;
+    string transaction_type = 2;
+}
+
+message RegisterParticipantRequest {
+    string tx_id = 1;
+    ParticipantInfo participant = 2;
+}
+
+message TransactionResponse {
+    string tx_id = 1;
+    string transaction_type = 2;
+    string business_id = 3;
+    int32 status = 4;
+    string status_name = 5;
+    int64 created_time = 6;
+    int64 updated_time = 7;
+    string message = 8;
+}
+
+message TransactionOperationResponse {
+    bool success = 1;
+    string message = 2;
+    string tx_id = 3;
+}

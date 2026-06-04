@@ -1,0 +1,111 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: tx-coordinator
+  profiles:
+    active: dev
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:tx_coordinator}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.txcoordinator.store.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+grpc:
+  server:
+    port: 9090
+    in-process-name: tx-coordinator
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    export:
+      prometheus:
+        enabled: true
+
+tx:
+  coordinator:
+    tcc:
+      enabled: true
+      confirm-timeout: 30
+      cancel-timeout: 30
+    saga:
+      enabled: true
+      forward-timeout: 60
+      compensate-timeout: 60
+    xa:
+      enabled: true
+      prepare-timeout: 60
+      commit-timeout: 30
+    retry:
+      max-retry-count: 3
+      retry-interval-seconds: 5
+      retry-backoff-multiplier: 2
+      max-retry-interval-seconds: 300
+    timeout:
+      default-timeout-seconds: 60
+      check-interval-seconds: 10
+      auto-rollback: true
+    recovery:
+      enabled: true
+      startup-recovery: true
+      recovery-interval-seconds: 60
+      max-recovery-count: 10
+    idempotent:
+      enabled: true
+      expire-hours: 24
+      header-key: X-Idempotent-Key
+    thread-pool:
+      core-pool-size: 10
+      max-pool-size: 50
+      queue-capacity: 1000
+      keep-alive-seconds: 60
+      thread-name-prefix: tx-coordinator-
+
+logging:
+  level:
+    root: INFO
+    com.txcoordinator: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+
+spring:
+  task:
+    scheduling:
+      pool:
+        size: 5

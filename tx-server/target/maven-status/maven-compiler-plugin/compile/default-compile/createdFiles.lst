@@ -1,0 +1,8 @@
+com\txcoordinator\server\controller\TransactionController.class
+com\txcoordinator\server\service\IdempotentService$IdempotentCheckResult.class
+com\txcoordinator\server\monitor\TransactionMetrics$1.class
+com\txcoordinator\server\monitor\TransactionMetrics.class
+com\txcoordinator\TxCoordinatorApplication.class
+com\txcoordinator\server\controller\MonitorController.class
+com\txcoordinator\server\controller\GlobalExceptionHandler.class
+com\txcoordinator\server\service\IdempotentService.class
